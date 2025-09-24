@@ -1,0 +1,36 @@
+plugins {
+    id 'java'
+    id 'org.springframework.boot' version '3.5.5'     // checked latest minor (see citation)
+    id 'io.spring.dependency-management' version '1.1.0'
+    id 'org.sonarqube' version '4.4.1.3373'            // Sonar Gradle plugin; you can bump if needed
+}
+
+group = 'com.example'
+version = '0.0.1-SNAPSHOT'
+sourceCompatibility = '17'
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    implementation 'org.springframework.boot:spring-boot-starter-web'
+    testImplementation 'org.springframework.boot:spring-boot-starter-test'
+}
+
+test {
+    useJUnitPlatform()
+}
+
+/*
+ Sonar properties can be overridden at runtime with -Dsonar.* properties
+ Example CI call: ./gradlew sonarqube -Dsonar.host.url=... -Dsonar.login=...
+ See SonarScanner for Gradle docs (included in response). 
+*/
+sonarqube {
+    properties {
+        property "sonar.projectName", "sample-microservice-gradle"
+        property "sonar.projectKey", "sample-microservice-gradle"
+        // additional props can be provided in CI (host, token, etc)
+    }
+}

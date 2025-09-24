@@ -1,0 +1,18 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8">
+    <title>Sample Microservice</title>
+  </head>
+  <body>
+    <h1>Sample Microservice</h1>
+    <div id="msg">Loading...</div>
+
+    <script>
+      fetch('/hello')
+        .then(r => r.json())
+        .then(j => document.getElementById('msg').innerText = j.message)
+        .catch(e => document.getElementById('msg').innerText = 'Error: ' + e);
+    </script>
+  </body>
+</html>
