@@ -1,4 +1,25 @@
-build
+# Build and gradle cache
 .gradle
-out
+build
+
+# IDE configs
+.idea
+.vscode
+*.iml
+.classpath
+.project
+.settings
+
+# Git
 .git
+.gitignore
+.gitattributes
+
+# Logs and OS junk
+*.log
+*.swp
+.DS_Store
+Thumbs.db
+
+# Tests (if you don’t need them in image)
+src/test

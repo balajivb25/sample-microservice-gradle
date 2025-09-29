@@ -1,0 +1,23 @@
+# Build and gradle cache
+.gradle/
+build/
+
+# IDE configs
+.idea/
+.vscode
+*.iml
+.classpath/
+.project
+.settings
+out/
+*.iws
+*.ipr
+
+# Logs and OS junk
+*.log
+*.swp
+.DS_Store
+Thumbs.db
+
+# Tests (if you don’t need them in git)
+src/test
